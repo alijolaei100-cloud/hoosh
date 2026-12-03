@@ -3,700 +3,321 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نئو هوش | فروشگاه تخصصی اشتراک ابزارهای هوش مصنوعی</title>
+  <title>نئو هوش | فروشگاه اشتراک هوش مصنوعی</title>
   <style>
-    :root {
-      --bg: #070b14;
-      --surface: #0e1525;
-      --surface-2: #151f36;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #6366f1;
-      --accent: #06b6d4;
-      --success: #10b981;
-      --danger: #ef4444;
-      --radius: 16px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: Tahoma, "Vazirmatn", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.14), transparent 40%),
-        var(--bg);
-      color: var(--text);
+      font-family: Tahoma, system-ui, sans-serif;
+      background: #070b14;
+      color: #f8fafc;
       line-height: 1.7;
       min-height: 100vh;
     }
-
-    a { color: inherit; text-decoration: none; }
     button, input, select { font-family: inherit; }
-
-    .container { width: min(1200px, 92%); margin: 0 auto; }
-
-    .payment-banner {
-      display: none;
-      margin: 18px auto 0;
-      padding: 16px 20px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .payment-banner.show { display: flex; }
-
-    .payment-banner.success {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.12);
-    }
-
-    .payment-banner.canceled,
-    .payment-banner.failed {
-      border-color: rgba(239, 68, 68, 0.45);
-      background: rgba(239, 68, 68, 0.12);
-    }
+    .container { width: min(1150px, 92%); margin: 0 auto; }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.8);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(7, 11, 20, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
       padding: 14px 0;
-      gap: 16px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.2rem;
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .cart-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .cart-count {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      font-size: 0.78rem;
-      min-width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      padding: 0 6px;
-    }
-
-    .hero {
-      padding: 56px 0 36px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      color: #c7d2fe;
-      font-size: 0.85rem;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.8rem, 4vw, 2.9rem);
-      line-height: 1.3;
-      font-weight: 900;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, #818cf8, #22d3ee);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 22px;
-      max-width: 620px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { font-size: 1.2rem; font-weight: 800; color: #fff; text-decoration: none; }
 
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 20px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      border: none; border-radius: 10px; padding: 10px 16px;
+      font-weight: 700; cursor: pointer; font-size: 0.9rem;
     }
+    .btn-primary { background: linear-gradient(135deg, #6366f1, #06b6d4); color: #fff; }
+    .btn-dark { background: #151f36; color: #fff; border: 1px solid rgba(148, 163, 184, 0.25); }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .stat-card strong { display: block; font-size: 1.15rem; }
-    .stat-card span { font-size: 0.82rem; color: var(--muted); }
-
-    .hero-box {
-      background: linear-gradient(160deg, rgba(21, 31, 54, 0.95), rgba(14, 21, 37, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .feature-item {
-      display: flex;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .feature-item:last-child { border-bottom: none; }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-top: 8px;
-      flex-shrink: 0;
-    }
-
-    section { padding: 34px 0; }
-
-    .section-head {
-      margin-bottom: 20px;
-    }
-
-    .section-head h2 { font-size: 1.5rem; }
-    .section-head p { color: var(--muted); font-size: 0.9rem; }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .categories { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .cat-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.86rem;
-    }
-
-    .cat-btn.active,
-    .cat-btn:hover {
-      color: #fff;
-      background: rgba(99, 102, 241, 0.2);
-      border-color: var(--primary);
-    }
-
-    .search-input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      min-width: 220px;
-      outline: none;
-    }
+    .hero { padding: 42px 0 24px; }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bottom: 12px; }
+    .hero p { color: #94a3b8; margin-bottom: 18px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 24px 0 50px;
     }
-
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .badge {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(6, 182, 212, 0.14);
-      color: #67e8f9;
-      border: 1px solid rgba(6, 182, 212, 0.3);
-    }
-
-    .delivery-tag { font-size: 0.78rem; color: var(--success); }
-
-    .card h3 { font-size: 1.15rem; margin-top: 8px; }
-    .card p.desc { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
-
-    .plan-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg);
-      padding: 5px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .plan-opt {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 7px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .plan-opt.active {
-      background: var(--surface-2);
-      color: #fff;
-    }
-
-    .duration-select {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.86rem;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    .price { font-size: 1.12rem; font-weight: 800; }
-    .price small { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 60;
-      display: none;
-      justify-content: flex-end;
-    }
-
-    .drawer-backdrop.open { display: flex; }
-
-    .drawer {
-      width: min(440px, 100%);
-      background: var(--surface);
-      height: 100%;
-      border-right: 1px solid var(--border);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-    }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .close-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .cart-items {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 16px 0;
-      flex: 1;
-    }
-
-    .cart-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .cart-item-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .qty-box { display: inline-flex; align-items: center; gap: 8px; }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: #fff;
-      cursor: pointer;
-    }
-
-    .coupon-row { display: flex; gap: 8px; margin-bottom: 12px; }
-
-    .coupon-row input {
-      flex: 1;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: #fff;
-      border-radius: 10px;
-      padding: 9px 12px;
-    }
-
-    .summary-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: #0e1525;
+      border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 14px;
-      padding: 14px;
-      display: grid;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 0.92rem;
+      padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
     }
-
-    .summary-line { display: flex; justify-content: space-between; }
-
-    .summary-total {
-      font-size: 1.05rem;
+    .card p { color: #94a3b8; font-size: 0.88rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    select, input {
+      width: 100%; padding: 9px 11px; border-radius: 9px;
+      background: #070b14; color: #fff;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .price-box {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.15);
       font-weight: 800;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
     }
 
-    .checkout-form { display: grid; gap: 10px; }
-
-    .checkout-form input {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: #fff;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
+    /* Drawer */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+      display: none; justify-content: flex-end; z-index: 50;
     }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 26px 0;
-      margin-top: 30px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      text-align: center;
+    .backdrop.open { display: flex; }
+    .drawer {
+      width: min(420px, 100%); height: 100%; background: #0e1525;
+      padding: 20px; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      border-right: 1px solid rgba(148, 163, 184, 0.2);
     }
-
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding-top: 32px; }
-      .grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
+    .cart-item {
+      background: #151f36; padding: 12px; border-radius: 10px;
+      margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px;
     }
-
-    @media (max-width: 600px) {
-      .grid, .stats { grid-template-columns: 1fr; }
+    .msg-box {
+      display: none; margin-top: 16px; padding: 14px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981;
     }
+    .msg-box.show { display: block; }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav-wrap">
-      <a href="#" class="brand">
-        <div class="brand-badge">AI</div>
-        <span>نئو هوش</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#products">اشتراک‌ها</a>
-      </nav>
-      <button class="cart-btn" onclick="toggleCart(true)">
-        <span>سبد خرید</span>
-        <span class="cart-count" id="cartCount">0</span>
+    <div class="container nav">
+      <a href="#" class="brand">نئو هوش</a>
+      <button type="button" id="openCartBtn" class="btn btn-dark">
+        سبد خرید (<span id="cartCount">0</span>)
       </button>
     </div>
   </header>
 
   <main class="container">
-    <div class="payment-banner" id="paymentBanner">
-      <div id="paymentBannerText"></div>
-      <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 0.82rem;" onclick="hidePaymentBanner()">بستن</button>
-    </div>
+    <div id="statusBanner" class="msg-box"></div>
 
     <section class="hero">
-      <div>
-        <div class="pill">⚡ تحویل سریع اشتراک‌های قانونی هوش مصنوعی</div>
-        <h1>دسترسی بدون مرز به بهترین <span>ابزارهای هوش مصنوعی</span></h1>
-        <p>اشتراک ChatGPT Plus، Claude Pro، Midjourney، Cursor و Perplexity را به‌صورت اشتراکی یا اختصاصی تهیه کنید.</p>
-        <div class="hero-actions">
-          <a href="#products" class="btn btn-primary">مشاهده اشتراک‌ها</a>
-          <button class="btn btn-ghost" onclick="toggleCart(true)">باز کردن سبد خرید</button>
-        </div>
-        <div class="stats">
-          <div class="stat-card"><strong>+۲,۴۰۰</strong><span>فعال‌سازی موفق</span></div>
-          <div class="stat-card"><strong>زیر ۳۰ دقیقه</strong><span>میانگین تحویل</span></div>
-          <div class="stat-card"><strong>گارانتی کامل</strong><span>پشتیبانی در کل دوره</span></div>
-        </div>
-      </div>
-
-      <div class="hero-box">
-        <h3>مزایای خرید از نئو هوش</h3>
-        <div class="feature-item">
-          <span class="dot"></span>
-          <div><strong>اکانت اختصاصی و اشتراکی</strong><p style="color: var(--muted); font-size: 0.86rem;">انتخاب متناسب با نیاز و بودجه شما.</p></div>
-        </div>
-        <div class="feature-item">
-          <span class="dot"></span>
-          <div><strong>پرداخت تومانی آنلاین</strong><p style="color: var(--muted); font-size: 0.86rem;">اتصال مستقیم به درگاه پرداخت.</p></div>
-        </div>
-        <div class="feature-item">
-          <span class="dot"></span>
-          <div><strong>پشتیبانی کامل</strong><p style="color: var(--muted); font-size: 0.86rem;">همراهی تا پایان مدت اشتراک.</p></div>
-        </div>
+      <h1>فروشگاه اشتراک ابزارهای هوش مصنوعی</h1>
+      <p>اشتراک‌های هوش مصنوعی را به‌صورت اشتراکی یا اختصاصی انتخاب و به سبد خرید اضافه کنید.</p>
+      <div class="hero-btns">
+        <a href="#list" class="btn btn-primary">مشاهده اشتراک‌ها</a>
+        <button type="button" id="heroCartBtn" class="btn btn-dark">باز کردن سبد خرید</button>
       </div>
     </section>
 
-    <section id="products">
-      <div class="section-head">
-        <h2>لیست اشتراک‌های هوش مصنوعی</h2>
-        <p>نوع اکانت و مدت زمان را انتخاب و به سبد خرید اضافه کنید.</p>
-      </div>
-
-      <div class="toolbar">
-        <div class="categories" id="categoryButtons">
-          <button class="cat-btn active" data-cat="all">همه</button>
-          <button class="cat-btn" data-cat="chat">چت‌بات</button>
-          <button class="cat-btn" data-cat="image">تصویر</button>
-          <button class="cat-btn" data-cat="code">برنامه‌نویسی</button>
-        </div>
-        <input type="text" id="searchInput" class="search-input" placeholder="جستجوی ابزار..." />
-      </div>
-
+    <section id="list">
       <div class="grid" id="productsGrid"></div>
     </section>
   </main>
 
-  <div class="drawer-backdrop" id="cartDrawer" onclick="backdropClose(event)">
+  <div class="backdrop" id="cartBackdrop">
     <div class="drawer">
       <div>
-        <div class="drawer-head">
-          <h3>سبد خرید شما</h3>
-          <button class="close-btn" onclick="toggleCart(false)">✕</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3>سبد خرید</h3>
+          <button type="button" id="closeCartBtn" class="btn btn-dark">بستن ✕</button>
         </div>
-        <div class="cart-items" id="cartItems"></div>
+        <div id="cartList"></div>
       </div>
 
-      <div>
-        <div class="coupon-row">
-          <input type="text" id="couponInput" placeholder="کد تخفیف (مثلاً AI20)" />
-          <button class="btn btn-ghost" onclick="applyCoupon()">اعمال</button>
+      <form id="checkoutForm" style="display:flex; flex-direction:column; gap:10px;">
+        <div style="background:#070b14; padding:12px; border-radius:10px; font-weight:800;">
+          جمع کل: <span id="totalPrice">۰ تومان</span>
         </div>
-
-        <div class="summary-box">
-          <div class="summary-line"><span>جمع کالاها:</span><span id="subtotalText">۰ تومان</span></div>
-          <div class="summary-line"><span>تخفیف:</span><span id="discountText">۰ تومان</span></div>
-          <div class="summary-line summary-total"><span>مبلغ قابل پرداخت:</span><span id="totalText">۰ تومان</span></div>
-        </div>
-
-        <form class="checkout-form" onsubmit="completeOrder(event)">
-          <input type="text" id="custName" placeholder="نام و نام خانوادگی" required />
-          <input type="tel" id="custPhone" placeholder="شماره موبایل" required />
-          <input type="email" id="custEmail" placeholder="ایمیل تحویل اشتراک" required />
-          <button type="submit" class="btn btn-primary" id="paySubmitBtn">پرداخت آنلاین 💳</button>
-        </form>
-      </div>
+        <input type="text" id="fullName" placeholder="نام و نام خانوادگی" required />
+        <input type="tel" id="mobile" placeholder="شماره موبایل (مثلاً 09123456789)" required />
+        <input type="email" id="email" placeholder="ایمیل" required />
+        <button type="submit" id="payBtn" class="btn btn-primary">پرداخت آنلاین</button>
+      </form>
     </div>
   </div>
 
-  <footer>
-    <div class="container">نئو هوش — عرضه اشتراک ابزارهای هوش مصنوعی</div>
-  </footer>
-
   <script>
-    const WORKER_REQUEST_URL = 'https://lucky-water-f122.alijolaei100.workers.dev/request';
+    const WORKER_URL = 'https://lucky-water-f122.alijolaei100.workers.dev/request';
 
-    const products = [
-      { id: 'chatgpt-plus', name: 'ChatGPT Plus', category: 'chat', delivery: 'تحویل سریع', desc: 'دسترسی به مدل‌های پیشرفته GPT، تحلیل فایل و تولید تصویر.', sharedMonthly: 390000, privateMonthly: 1450000 },
-      { id: 'claude-pro', name: 'Claude Pro', category: 'chat', delivery: 'تحویل سریع', desc: 'مناسب نویسندگی، تحلیل متون طولانی و برنامه‌نویسی.', sharedMonthly: 420000, privateMonthly: 1490000 },
-      { id: 'midjourney', name: 'Midjourney', category: 'image', delivery: 'تحویل سریع', desc: 'تولید تصاویر هنری و باکیفیت با هوش مصنوعی.', sharedMonthly: 450000, privateMonthly: 1650000 },
-      { id: 'cursor-pro', name: 'Cursor Pro', category: 'code', delivery: 'تحویل سریع', desc: 'ویرایشگر کد هوشمند با دستیار AI پیشرفته.', sharedMonthly: 440000, privateMonthly: 1480000 }
+    const items = [
+      { id: 'gpt', name: 'ChatGPT Plus', desc: 'دسترسی به مدل‌های GPT، تولید تصویر و تحلیل فایل.', shared: 390000, priv: 1450000 },
+      { id: 'claude', name: 'Claude Pro', desc: 'مناسب نویسندگی دقیق، تحلیل متون و کدنویسی.', shared: 420000, priv: 1490000 },
+      { id: 'mj', name: 'Midjourney', desc: 'تولید تصاویر هنری و باکیفیت با هوش مصنوعی.', shared: 450000, priv: 1650000 },
+      { id: 'cursor', name: 'Cursor Pro', desc: 'ویرایشگر کد هوشمند با هوش مصنوعی.', shared: 440000, priv: 1480000 }
     ];
 
-    const multipliers = {
-      1: { factor: 1, off: 0 },
-      3: { factor: 3, off: 0.05 }
-    };
+    const choices = {};
+    items.forEach(function (item) {
+      choices[item.id] = { kind: 'shared', months: 1 };
+    });
 
-    const state = { category: 'all', search: '', selections: {}, cart: [], discountRate: 0 };
-    products.forEach((p) => { state.selections[p.id] = { type: 'shared', months: 1 }; });
+    let cart = [];
 
-    function formatToman(num) { return Number(num || 0).toLocaleString('fa-IR') + ' تومان'; }
-
-    function calcPrice(product, sel) {
-      const base = sel.type === 'private' ? product.privateMonthly : product.sharedMonthly;
-      const m = multipliers[sel.months] || multipliers[1];
-      return Math.round(base * m.factor * (1 - m.off));
+    function toman(n) {
+      return Number(n || 0).toLocaleString('fa-IR') + ' تومان';
     }
 
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const filtered = products.filter((p) => {
-        const matchCat = state.category === 'all' || p.category === state.category;
-        const q = state.search.trim().toLowerCase();
-        return matchCat && (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
-      });
+    function getUnitPrice(item) {
+      const c = choices[item.id];
+      const base = c.kind === 'priv' ? item.priv : item.shared;
+      const total = base * c.months;
+      return c.months === 3 ? Math.round(total * 0.95) : total;
+    }
 
-      grid.innerHTML = filtered.map((p) => {
-        const sel = state.selections[p.id];
-        const price = calcPrice(p, sel);
-        return `
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <span class="badge">${p.category}</span>
-                <span class="delivery-tag">● ${p.delivery}</span>
-              </div>
-              <h3>${p.name}</h3>
-              <p class="desc">${p.desc}</p>
-            </div>
-            <div class="plan-switch">
-              <button type="button" class="plan-opt ${sel.type === 'shared' ? 'active' : ''}" onclick="setType('${p.id}', 'shared')">اشتراکی</button>
-              <button type="button" class="plan-opt ${sel.type === 'private' ? 'active' : ''}" onclick="setType('${p.id}', 'private')">اختصاصی</button>
-            </div>
-            <select class="duration-select" onchange="setMonths('${p.id}', this.value)">
-              <option value="1" ${sel.months === 1 ? 'selected' : ''}>۱ ماهه</option>
-              <option value="3" ${sel.months === 3 ? 'selected' : ''}>۳ ماهه (۵٪ تخفیف)</option>
-            </select>
-            <div class="price-row">
-              <div class="price">${formatToman(price)} <small>/ ${sel.months} ماه</small></div>
-              <button type="button" class="btn btn-
+    function renderGrid() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = items.map(function (item) {
+        const c = choices[item.id];
+        const price = getUnitPrice(item);
+        return (
+          '<div class="card">' +
+            '<h3>' + item.name + '</h3>' +
+            '<p>' + item.desc + '</p>' +
+            '<div class="row-2">' +
+              '<button type="button" class="btn ' + (c.kind === 'shared' ? 'btn-primary' : 'btn-dark') + '" onclick="setKind(\'' + item.id + '\', \'shared\')">اشتراکی</button>' +
+              '<button type="button" class="btn ' + (c.kind === 'priv' ? 'btn-primary' : 'btn-dark') + '" onclick="setKind(\'' + item.id + '\', \'priv\')">اختصاصی</button>' +
+            '</div>' +
+            '<select onchange="setMonths(\'' + item.id + '\', this.value)">' +
+              '<option value="1"' + (c.months === 1 ? ' selected' : '') + '>۱ ماهه</option>' +
+              '<option value="3"' + (c.months === 3 ? ' selected' : '') + '>۳ ماهه (۵٪ تخفیف)</option>' +
+            '</select>' +
+            '<div class="price-box">' +
+              '<span>' + toman(price) + '</span>' +
+              '<button type="button" class="btn btn-primary" onclick="addItem(\'' + item.id + '\')">افزودن</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    window.setKind = function (id, kind) {
+      choices[id].kind = kind;
+      renderGrid();
+    };
+
+    window.setMonths = function (id, months) {
+      choices[id].months = Number(months);
+      renderGrid();
+    };
+
+    window.addItem = function (id) {
+      const item = items.find(function (x) { return x.id === id; });
+      const c = choices[id];
+      const price = getUnitPrice(item);
+      const key = id + '_' + c.kind + '_' + c.months;
+      const found = cart.find(function (x) { return x.key === key; });
+      if (found) {
+        found.qty += 1;
+      } else {
+        cart.push({
+          key: key,
+          title: item.name + ' (' + (c.kind === 'priv' ? 'اختصاصی' : 'اشتراکی') + ' - ' + c.months + ' ماهه)',
+          price: price,
+          qty: 1
+        });
+      }
+      renderCart();
+      openCart();
+    };
+
+    window.removeItem = function (key) {
+      cart = cart.filter(function (x) { return x.key !== key; });
+      renderCart();
+    };
+
+    function renderCart() {
+      const count = cart.reduce(function (sum, x) { return sum + x.qty; }, 0);
+      const total = cart.reduce(function (sum, x) { return sum + x.price * x.qty; }, 0);
+
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('totalPrice').textContent = toman(total);
+
+      const list = document.getElementById('cartList');
+      if (!cart.length) {
+        list.innerHTML = '<p style="color:#94a3b8;">سبد خرید خالی است.</p>';
+        return;
+      }
+
+      list.innerHTML = cart.map(function (x) {
+        return (
+          '<div class="cart-item">' +
+            '<strong>' + x.title + '</strong>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+              '<span>' + x.qty + ' عدد — ' + toman(x.price * x.qty) + '</span>' +
+              '<button type="button" class="btn btn-dark" style="padding:5px 10px;" onclick="removeItem(\'' + x.key + '\')">حذف</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cartBackdrop').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cartBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('heroCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('cartBackdrop').addEventListener('click', function (e) {
+      if (e.target.id === 'cartBackdrop') closeCart();
+    });
+
+    document.getElementById('checkoutForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!cart.length) {
+        alert('ابتدا اشتراکی به سبد خرید اضافه کنید.');
+        return;
+      }
+
+      const total = cart.reduce(function (sum, x) { return sum + x.price * x.qty; }, 0);
+      const payBtn = document.getElementById('payBtn');
+      payBtn.disabled = true;
+      payBtn.textContent = 'در حال اتصال...';
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            amountInToman: total,
+            mobile: document.getElementById('mobile').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            description: 'سفارش ' + document.getElementById('fullName').value.trim()
+          })
+        });
+        const data = await res.json();
+        if (data.success && data.paymentUrl) {
+          window.location.href = data.paymentUrl;
+        } else {
+          alert('پاسخ درگاه: کد درگاه واقعی هنوز ثبت نشده است.');
+          payBtn.disabled = false;
+          payBtn.textContent = 'پرداخت آنلاین';
+        }
+      } catch (err) {
+        alert('خطا در اتصال به سرور پرداخت.');
+        payBtn.disabled = false;
+        payBtn.textContent = 'پرداخت آنلاین';
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const pStatus = params.get('payment');
+    if (pStatus) {
+      const banner = document.getElementById('statusBanner');
+      banner.classList.add('show');
+      if (pStatus === 'success') {
+        banner.innerHTML = 'پرداخت موفق بود. کد پیگیری: <strong>' + (params.get('ref') || '-') + '</strong>';
+      } else if (pStatus === 'canceled') {
+        banner.innerHTML = 'پرداخت لغو شد.';
+      } else {
+        banner.innerHTML = 'پرداخت ناموفق بود.';
+      }
+    }
+
+    renderGrid();
+    renderCart();
+  </script>
+</body>
+</html>
