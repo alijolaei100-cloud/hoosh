@@ -3,1675 +3,700 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نئو هوش | فروشگاه تخصصی اشتراک‌های هوش مصنوعی</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>نئو هوش | فروشگاه تخصصی اشتراک ابزارهای هوش مصنوعی</title>
   <style>
     :root {
-      --bg-dark: #070913;
-      --bg-card: #0f1326;
-      --bg-card-hover: #141a33;
-      --bg-surface: #181f3d;
-      --border-color: rgba(139, 92, 246, 0.22);
-      --border-bright: rgba(56, 189, 248, 0.45);
-      --primary: #8b5cf6;
-      --primary-hover: #7c3aed;
+      --bg: #070b14;
+      --surface: #0e1525;
+      --surface-2: #151f36;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
       --accent: #06b6d4;
-      --accent-glow: rgba(6, 182, 212, 0.25);
-      --primary-glow: rgba(139, 92, 246, 0.28);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
       --success: #10b981;
-      --warning: #f59e0b;
       --danger: #ef4444;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      font-family: Tahoma, "Vazirmatn", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
       min-height: 100vh;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.12), transparent 35%),
-        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.08), transparent 45%);
     }
 
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-dark);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #273059;
-      border-radius: 99px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--primary);
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+
+    .payment-banner {
+      display: none;
+      margin: 18px auto 0;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    /* Header */
+    .payment-banner.show { display: flex; }
+
+    .payment-banner.success {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .payment-banner.canceled,
+    .payment-banner.failed {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(7, 9, 19, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.8);
+      border-bottom: 1px solid var(--border);
     }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .nav-wrapper {
+    .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
+      padding: 14px 0;
       gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 20px;
-      color: #fff;
-      box-shadow: 0 0 24px var(--primary-glow);
-    }
-
-    .brand-text h1 {
-      font-size: 1.25rem;
+      gap: 10px;
       font-weight: 800;
-      background: linear-gradient(90deg, #fff, #c4b5fd, #67e8f9);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 1.2rem;
     }
 
-    .brand-text span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: -2px;
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      font-weight: 900;
+      color: #fff;
     }
 
     .nav-links {
       display: flex;
-      align-items: center;
-      gap: 24px;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .promo-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      color: #67e8f9;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .promo-pill:hover {
-      background: rgba(6, 182, 212, 0.22);
-      transform: translateY(-1px);
-    }
+    .nav-links a:hover { color: var(--text); }
 
     .cart-btn {
       position: relative;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2));
-      border: 1px solid var(--border-bright);
-      color: var(--text-main);
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.2s;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
     }
 
-    .cart-btn:hover {
-      box-shadow: 0 0 20px var(--primary-glow);
-      border-color: var(--accent);
-    }
-
-    .cart-badge {
+    .cart-count {
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
       font-size: 0.78rem;
-      font-weight: 800;
       min-width: 22px;
       height: 22px;
       border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       padding: 0 6px;
     }
 
-    /* Hero Section */
     .hero {
       padding: 56px 0 36px;
-      text-align: center;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
     }
 
-    .hero-badge {
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(139, 92, 246, 0.14);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      color: #ddd6fe;
-      padding: 7px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
       font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
-    .hero-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-
-    .hero h2 {
-      font-size: clamp(1.9rem, 4vw, 3.1rem);
-      font-weight: 900;
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
       line-height: 1.3;
-      margin-bottom: 16px;
-      letter-spacing: -0.5px;
+      font-weight: 900;
+      margin-bottom: 14px;
     }
 
-    .hero h2 span {
-      background: linear-gradient(135deg, #a78bfa 0%, #22d3ee 100%);
+    .hero h1 span {
+      background: linear-gradient(90deg, #818cf8, #22d3ee);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 660px;
-      margin: 0 auto 28px;
-      line-height: 1.8;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 22px;
+      max-width: 620px;
     }
 
-    .hero-cta-group {
+    .hero-actions {
       display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 38px;
+      gap: 8px;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), #6366f1);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
-      border: none;
-      padding: 13px 28px;
-      border-radius: var(--radius-sm);
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 25px var(--primary-glow);
-      transition: all 0.22s;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.45);
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      padding: 13px 24px;
-      border-radius: var(--radius-sm);
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s;
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--border-bright);
-    }
-
-    .stats-bar {
+    .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      max-width: 860px;
-      margin: 0 auto;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
     }
 
-    .stat-item {
-      background: rgba(15, 19, 38, 0.7);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-card strong { display: block; font-size: 1.15rem; }
+    .stat-card span { font-size: 0.82rem; color: var(--muted); }
+
+    .hero-box {
+      background: linear-gradient(160deg, rgba(21, 31, 54, 0.95), rgba(14, 21, 37, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-item {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .stat-item strong {
-      color: #67e8f9;
-      font-weight: 800;
-      font-size: 1rem;
+    .feature-item:last-child { border-bottom: none; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 8px;
+      flex-shrink: 0;
     }
 
-    /* Filter & Search Toolbar */
+    section { padding: 34px 0; }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 { font-size: 1.5rem; }
+    .section-head p { color: var(--muted); font-size: 0.9rem; }
+
     .toolbar {
-      background: rgba(15, 19, 38, 0.85);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin: 24px 0 32px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .categories { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .cat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      color: #fff;
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
       gap: 16px;
     }
 
-    .category-tabs {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab-btn:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.2));
-      border-color: var(--border-bright);
-      color: #fff;
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.18);
-    }
-
-    .search-box {
-      position: relative;
-      min-width: 260px;
-      flex: 1;
-      max-width: 340px;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 10px 40px 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
-    }
-
-    .search-icon {
-      position: absolute;
-      right: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-dim);
-      pointer-events: none;
-      font-size: 0.95rem;
-    }
-
-    /* Products Grid */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 22px;
-      margin-bottom: 64px;
-    }
-
-    .product-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .product-card:hover {
-      transform: translateY(-5px);
-      background: var(--bg-card-hover);
-      border-color: var(--border-bright);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(139, 92, 246, 0.14);
-    }
-
     .card-top {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .product-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      background: rgba(139, 92, 246, 0.14);
-      border: 1px solid rgba(139, 92, 246, 0.3);
-      flex-shrink: 0;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .product-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
+    .badge {
+      font-size: 0.78rem;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(6, 182, 212, 0.12);
+      background: rgba(6, 182, 212, 0.14);
       color: #67e8f9;
-      border: 1px solid rgba(6, 182, 212, 0.28);
+      border: 1px solid rgba(6, 182, 212, 0.3);
     }
 
-    .product-tag.popular {
-      background: rgba(139, 92, 246, 0.18);
-      color: #ddd6fe;
-      border-color: rgba(139, 92, 246, 0.4);
+    .delivery-tag { font-size: 0.78rem; color: var(--success); }
+
+    .card h3 { font-size: 1.15rem; margin-top: 8px; }
+    .card p.desc { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
+
+    .plan-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
-    .product-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    .product-desc {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin-bottom: 16px;
-      min-height: 44px;
-    }
-
-    /* Smart Selectors on Card */
-    .selector-group {
-      margin-bottom: 12px;
-    }
-
-    .selector-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .discount-hint {
-      color: #34d399;
+    .plan-opt {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
-    .pill-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-dark);
-      padding: 4px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .pill-option {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 7px 6px;
-      border-radius: 7px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-
-    .pill-option.active {
-      background: var(--bg-surface);
+    .plan-opt.active {
+      background: var(--surface-2);
       color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(139, 92, 246, 0.4);
     }
 
-    .card-footer {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    .duration-select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
     }
 
     .price-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .price-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .price-value {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: #38bdf8;
-    }
-
-    .price-value small {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-right: 4px;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: auto 1fr;
       gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
 
-    .btn-details {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+    .price { font-size: 1.12rem; font-weight: 800; }
+    .price small { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
 
-    .btn-details:hover {
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .btn-add {
-      background: linear-gradient(135deg, var(--primary), #4f46e5);
-      border: none;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-add:hover {
-      background: linear-gradient(135deg, #9333ea, #06b6d4);
-      box-shadow: 0 6px 18px var(--primary-glow);
-    }
-
-    /* FAQ / Trust Section */
-    .trust-section {
-      margin: 20px 0 70px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .trust-card {
-      background: rgba(15, 19, 38, 0.65);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
-
-    .trust-card h4 {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .trust-card p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border-color);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.85rem;
-    }
-
-    /* Slide-out Cart Drawer */
-    .overlay {
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 5, 12, 0.72);
-      backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
       z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      display: none;
+      justify-content: flex-end;
     }
 
-    .overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .drawer-backdrop.open { display: flex; }
 
-    .cart-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      max-width: 440px;
-      height: 100vh;
-      background: #0b0f21;
-      border-right: 1px solid var(--border-bright);
-      z-index: 70;
-      transform: translateX(-100%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    .drawer {
+      width: min(440px, 100%);
+      background: var(--surface);
+      height: 100%;
+      border-right: 1px solid var(--border);
+      padding: 22px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
     }
 
-    .cart-drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      padding: 20px;
-      border-bottom: 1px solid var(--border-color);
+    .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .drawer-header h3 {
-      font-size: 1.1rem;
-      font-weight: 800;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
     .close-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
       width: 34px;
       height: 34px;
-      border-radius: 9px;
+      border-radius: 10px;
       cursor: pointer;
-      font-size: 1.1rem;
     }
 
-    .drawer-body {
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0;
       flex: 1;
-      overflow-y: auto;
-      padding: 18px 20px;
-    }
-
-    .empty-cart {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-muted);
-    }
-
-    .empty-cart-icon {
-      font-size: 3rem;
-      margin-bottom: 12px;
-      opacity: 0.6;
     }
 
     .cart-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
     }
 
     .cart-item-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
       gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .cart-item-title {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
-    .cart-item-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .remove-item {
-      background: transparent;
-      border: none;
-      color: #f87171;
-      cursor: pointer;
-      font-size: 0.82rem;
-    }
-
-    .cart-item-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-    }
-
-    .qty-control {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 3px 6px;
-    }
+    .qty-box { display: inline-flex; align-items: center; gap: 8px; }
 
     .qty-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
       cursor: pointer;
-      font-weight: 800;
-      font-size: 1rem;
     }
 
-    .drawer-footer {
-      border-top: 1px solid var(--border-color);
-      padding: 18px 20px;
-      background: rgba(15, 19, 38, 0.95);
+    .coupon-row { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    .coupon-row input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 10px;
+      padding: 9px 12px;
     }
 
-    .coupon-box {
-      display: flex;
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
       gap: 8px;
       margin-bottom: 14px;
+      font-size: 0.92rem;
     }
 
-    .coupon-box input {
-      flex: 1;
-      background: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 9px 12px;
-      border-radius: 9px;
-      font-size: 0.85rem;
-      outline: none;
-      text-transform: uppercase;
-    }
+    .summary-line { display: flex; justify-content: space-between; }
 
-    .coupon-box button {
-      background: rgba(6, 182, 212, 0.16);
-      border: 1px solid rgba(6, 182, 212, 0.4);
-      color: #67e8f9;
-      padding: 0 14px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .coupon-msg {
-      font-size: 0.78rem;
-      margin-bottom: 10px;
-      display: none;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .summary-row.total {
+    .summary-total {
       font-size: 1.05rem;
-      font-weight: 900;
-      color: #fff;
+      font-weight: 800;
       padding-top: 8px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.12);
-      margin-bottom: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .checkout-form {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .checkout-form.active {
-      display: flex;
-    }
+    .checkout-form { display: grid; gap: 10px; }
 
     .checkout-form input {
-      background: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      outline: none;
-    }
-
-    .checkout-form input:focus {
-      border-color: var(--primary);
-    }
-
-    /* Modal */
-    .modal {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -48%) scale(0.96);
-      width: 92%;
-      max-width: 520px;
-      background: #0f1429;
-      border: 1px solid var(--border-bright);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      z-index: 80;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-
-    .modal.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .feature-list {
-      list-style: none;
-      margin: 14px 0 18px;
-    }
-
-    .feature-list li {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      padding: 6px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .feature-list li::before {
-      content: "✓";
-      color: var(--accent);
-      font-weight: 900;
-    }
-
-    /* Receipt Box */
-    .receipt-card {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.08));
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      text-align: center;
-    }
-
-    .tracking-code {
-      background: var(--bg-dark);
-      border: 1px dashed var(--accent);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #67e8f9;
-      letter-spacing: 1.5px;
-      margin: 12px 0;
-      display: inline-block;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #141b36;
-      border: 1px solid var(--accent);
+      background: var(--bg);
+      border: 1px solid var(--border);
       color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      margin-top: 30px;
+      color: var(--muted);
       font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      z-index: 90;
-      transform: translateY(120%);
-      opacity: 0;
-      transition: all 0.25s ease;
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .no-results {
-      grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 20px;
-      color: var(--text-muted);
-      background: rgba(15, 19, 38, 0.5);
-      border: 1px dashed var(--border-color);
-      border-radius: var(--radius-lg);
     }
 
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-      }
-      .promo-pill span {
-        display: none;
-      }
-      .hero {
-        padding: 36px 0 24px;
-      }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 32px; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .grid, .stats { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
   <header>
-    <div class="container nav-wrapper">
+    <div class="container nav-wrap">
       <a href="#" class="brand">
-        <div class="brand-logo">ن</div>
-        <div class="brand-text">
-          <h1>نئو هوش</h1>
-          <span>مرجع اشتراک‌های هوش مصنوعی</span>
-        </div>
+        <div class="brand-badge">AI</div>
+        <span>نئو هوش</span>
       </a>
-
       <nav class="nav-links">
-        <a href="#catalog">محصولات</a>
-        <a href="#features">مزایا و ضمانت</a>
-        <a href="#faq">راهنمای خرید</a>
+        <a href="#products">اشتراک‌ها</a>
       </nav>
-
-      <div class="nav-actions">
-        <button class="promo-pill" onclick="copyCoupon()" title="کپی کد تخفیف">
-          🎁 <span>کد تخفیف ۲۰٪:</span> <strong>AI20</strong>
-        </button>
-        <button class="cart-btn" onclick="toggleCart(true)">
-          🛒 سبد خرید
-          <span class="cart-badge" id="cartCount">۰</span>
-        </button>
-      </div>
+      <button class="cart-btn" onclick="toggleCart(true)">
+        <span>سبد خرید</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-badge">
-        <span class="hero-dot"></span>
-        تحویل آنی و قانونی روی ایمیل شخصی یا اکانت آماده
-      </div>
-      <h2>دسترسی نامحدود به برترین<br><span>ابزارهای هوش مصنوعی جهان</span></h2>
-      <p>
-        اشتراک‌های رسمی ChatGPT، Claude، Midjourney، Cursor و ابزارهای تولید محتوا را بدون نیاز به کارت ارزی، با پرداخت ریالی و ضمانت کامل تا روز آخر تهیه کنید.
-      </p>
-      <div class="hero-cta-group">
-        <a href="#catalog" class="btn-primary">مشاهده و انتخاب اشتراک ⚡</a>
-        <button class="btn-secondary" onclick="copyCoupon()">کپی کد تخفیف AI20</button>
-      </div>
-
-      <div class="stats-bar">
-        <div class="stat-item">⚡ <strong>زیر ۱۵ دقیقه</strong> تحویل و فعال‌سازی</div>
-        <div class="stat-item">🛡️ <strong>ضمانت ۱۰۰٪</strong> بازگشت وجه</div>
-        <div class="stat-item">💬 <strong>پشتیبانی ۲۴/۷</strong> تلگرام و تیکت</div>
-        <div class="stat-item">💎 <strong>+۴,۸۰۰</strong> اشتراک فعال</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Catalog -->
-  <main class="container" id="catalog">
-    <div class="toolbar">
-      <div class="category-tabs" id="categoryTabs">
-        <button class="tab-btn active" data-cat="all">همه ابزارها</button>
-        <button class="tab-btn" data-cat="chat">چت‌بات و تحقیق</button>
-        <button class="tab-btn" data-cat="image">تولید تصویر</button>
-        <button class="tab-btn" data-cat="video">ویدیو و صدا</button>
-        <button class="tab-btn" data-cat="code">برنامه‌نویسی</button>
-      </div>
-
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="جستجوی ابزار (مثلاً ChatGPT, Cursor...)" />
-      </div>
+  <main class="container">
+    <div class="payment-banner" id="paymentBanner">
+      <div id="paymentBannerText"></div>
+      <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 0.82rem;" onclick="hidePaymentBanner()">بستن</button>
     </div>
 
-    <div class="products-grid" id="productsGrid"></div>
+    <section class="hero">
+      <div>
+        <div class="pill">⚡ تحویل سریع اشتراک‌های قانونی هوش مصنوعی</div>
+        <h1>دسترسی بدون مرز به بهترین <span>ابزارهای هوش مصنوعی</span></h1>
+        <p>اشتراک ChatGPT Plus، Claude Pro، Midjourney، Cursor و Perplexity را به‌صورت اشتراکی یا اختصاصی تهیه کنید.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">مشاهده اشتراک‌ها</a>
+          <button class="btn btn-ghost" onclick="toggleCart(true)">باز کردن سبد خرید</button>
+        </div>
+        <div class="stats">
+          <div class="stat-card"><strong>+۲,۴۰۰</strong><span>فعال‌سازی موفق</span></div>
+          <div class="stat-card"><strong>زیر ۳۰ دقیقه</strong><span>میانگین تحویل</span></div>
+          <div class="stat-card"><strong>گارانتی کامل</strong><span>پشتیبانی در کل دوره</span></div>
+        </div>
+      </div>
 
-    <!-- Trust & FAQ -->
-    <section class="trust-section" id="features">
-      <div class="trust-card">
-        <h4>🔐 تفاوت اشتراک اختصاصی و اشتراکی چیست؟</h4>
-        <p>در پلن <strong>اختصاصی</strong>، اشتراک مستقیماً روی ایمیل شخصی خودتان فعال می‌شود و تاریخچه چت‌ها کاملاً شخصی است. در پلن <strong>اشتراکی</strong>، با هزینه بسیار اقتصادی‌تر به همان امکانات پرمیوم دسترسی خواهید داشت.</p>
+      <div class="hero-box">
+        <h3>مزایای خرید از نئو هوش</h3>
+        <div class="feature-item">
+          <span class="dot"></span>
+          <div><strong>اکانت اختصاصی و اشتراکی</strong><p style="color: var(--muted); font-size: 0.86rem;">انتخاب متناسب با نیاز و بودجه شما.</p></div>
+        </div>
+        <div class="feature-item">
+          <span class="dot"></span>
+          <div><strong>پرداخت تومانی آنلاین</strong><p style="color: var(--muted); font-size: 0.86rem;">اتصال مستقیم به درگاه پرداخت.</p></div>
+        </div>
+        <div class="feature-item">
+          <span class="dot"></span>
+          <div><strong>پشتیبانی کامل</strong><p style="color: var(--muted); font-size: 0.86rem;">همراهی تا پایان مدت اشتراک.</p></div>
+        </div>
       </div>
-      <div class="trust-card" id="faq">
-        <h4>💳 فعال‌سازی چگونه انجام می‌شود؟</h4>
-        <p>پس از ثبت سفارش و دریافت کد پیگیری، کارشناسان نئو هوش در کمتر از ۱۵ دقیقه اشتراک را روی ایمیل شما فعال کرده و اطلاعات ورود را ارسال می‌کنند.</p>
+    </section>
+
+    <section id="products">
+      <div class="section-head">
+        <h2>لیست اشتراک‌های هوش مصنوعی</h2>
+        <p>نوع اکانت و مدت زمان را انتخاب و به سبد خرید اضافه کنید.</p>
       </div>
-      <div class="trust-card">
-        <h4>🎁 تخفیف خریدهای ۳ ماهه و کد AI20</h4>
-        <p>با انتخاب پلن‌های ۳ ماهه روی هر کارت محصول، ۱۵٪ تخفیف پایه دریافت می‌کنید و همچنین می‌توانید کد <strong>AI20</strong> را در سبد خرید وارد کنید.</p>
+
+      <div class="toolbar">
+        <div class="categories" id="categoryButtons">
+          <button class="cat-btn active" data-cat="all">همه</button>
+          <button class="cat-btn" data-cat="chat">چت‌بات</button>
+          <button class="cat-btn" data-cat="image">تصویر</button>
+          <button class="cat-btn" data-cat="code">برنامه‌نویسی</button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="جستجوی ابزار..." />
       </div>
+
+      <div class="grid" id="productsGrid"></div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>© ۱۴۰۵ فروشگاه اینترنتی <strong>نئو هوش</strong> — تمامی حقوق محفوظ است. | پشتیبانی و مشاوره انتخاب پلن هوش مصنوعی</p>
+  <div class="drawer-backdrop" id="cartDrawer" onclick="backdropClose(event)">
+    <div class="drawer">
+      <div>
+        <div class="drawer-head">
+          <h3>سبد خرید شما</h3>
+          <button class="close-btn" onclick="toggleCart(false)">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+      </div>
+
+      <div>
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="کد تخفیف (مثلاً AI20)" />
+          <button class="btn btn-ghost" onclick="applyCoupon()">اعمال</button>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-line"><span>جمع کالاها:</span><span id="subtotalText">۰ تومان</span></div>
+          <div class="summary-line"><span>تخفیف:</span><span id="discountText">۰ تومان</span></div>
+          <div class="summary-line summary-total"><span>مبلغ قابل پرداخت:</span><span id="totalText">۰ تومان</span></div>
+        </div>
+
+        <form class="checkout-form" onsubmit="completeOrder(event)">
+          <input type="text" id="custName" placeholder="نام و نام خانوادگی" required />
+          <input type="tel" id="custPhone" placeholder="شماره موبایل" required />
+          <input type="email" id="custEmail" placeholder="ایمیل تحویل اشتراک" required />
+          <button type="submit" class="btn btn-primary" id="paySubmitBtn">پرداخت آنلاین 💳</button>
+        </form>
+      </div>
     </div>
+  </div>
+
+  <footer>
+    <div class="container">نئو هوش — عرضه اشتراک ابزارهای هوش مصنوعی</div>
   </footer>
 
-  <!-- Overlay -->
-  <div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
-
-  <!-- Slide-out Cart Drawer -->
-  <aside class="cart-drawer" id="cartDrawer">
-    <div class="drawer-header">
-      <h3>🛒 سبد خرید شما</h3>
-      <button class="close-btn" onclick="toggleCart(false)">✕</button>
-    </div>
-
-    <div class="drawer-body" id="cartBody"></div>
-
-    <div class="drawer-footer" id="cartFooter">
-      <div class="coupon-box">
-        <input type="text" id="couponInput" placeholder="کد تخفیف (مثلاً AI20)" />
-        <button onclick="applyCoupon()">اعمال کد</button>
-      </div>
-      <div class="coupon-msg" id="couponMsg"></div>
-
-      <div class="summary-row">
-        <span>جمع کل:</span>
-        <span id="subtotalText">۰ تومان</span>
-      </div>
-      <div class="summary-row" id="discountRow" style="display:none; color:#34d399;">
-        <span>تخفیف (۲۰٪):</span>
-        <span id="discountText">۰ تومان</span>
-      </div>
-      <div class="summary-row total">
-        <span>مبلغ قابل پرداخت:</span>
-        <span id="totalText" style="color:#38bdf8;">۰ تومان</span>
-      </div>
-
-      <button class="btn-primary" style="width:100%; justify-content:center;" id="startCheckoutBtn" onclick="showCheckoutForm()">
-        ادامه و ثبت اطلاعات سفارش ←
-      </button>
-
-      <form class="checkout-form" id="checkoutForm" onsubmit="completeOrder(event)">
-        <input type="text" id="custName" required placeholder="نام و نام خانوادگی" />
-        <input type="tel" id="custPhone" required placeholder="شماره موبایل (مثلاً 09120000000)" />
-        <input type="email" id="custEmail" required placeholder="ایمیل جهت فعال‌سازی اشتراک" />
-        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
-          پرداخت و دریافت کد پیگیری 💳
-        </button>
-      </form>
-    </div>
-  </aside>
-
-  <!-- Product Details Modal -->
-  <div class="modal" id="productModal">
-    <div class="modal-header">
-      <h3 id="modalTitle" style="font-size:1.2rem; font-weight:800;">جزئیات محصول</h3>
-      <button class="close-btn" onclick="closeModal()">✕</button>
-    </div>
-    <p id="modalDesc" style="color:var(--text-muted); font-size:0.9rem; line-height:1.7;"></p>
-    <ul class="feature-list" id="modalFeatures"></ul>
-    <div style="display:flex; align-items:center; justify-content:space-between; padding-top:12px; border-top:1px solid var(--border-color);">
-      <div>
-        <div style="font-size:0.78rem; color:var(--text-muted);">قیمت پیکربندی انتخابی:</div>
-        <div id="modalPrice" style="font-size:1.25rem; font-weight:900; color:#38bdf8;"></div>
-      </div>
-      <button class="btn-primary" id="modalAddBtn">افزودن به سبد خرید 🛒</button>
-    </div>
-  </div>
-
-  <!-- Receipt Modal -->
-  <div class="modal" id="receiptModal">
-    <div class="modal-header">
-      <h3 style="font-size:1.15rem; font-weight:800; color:#34d399;">✅ سفارش با موفقیت ثبت شد</h3>
-      <button class="close-btn" onclick="closeReceiptModal()">✕</button>
-    </div>
-    <div class="receipt-card" id="receiptContent"></div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div class="toast" id="toast"></div>
-
   <script>
+    const WORKER_REQUEST_URL = 'https://lucky-water-f122.alijolaei100.workers.dev/request';
+
     const products = [
-      {
-        id: 'chatgpt',
-        name: 'ChatGPT Plus',
-        category: 'chat',
-        icon: '🤖',
-        badge: 'پرفروش‌ترین',
-        popular: true,
-        desc: 'دسترسی کامل به مدل‌های GPT-4o، o3، ساخت تصویر پیشرفته، تحلیل فایل و جستجوی زنده وب.',
-        sharedPrice: 390000,
-        dedicatedPrice: 980000,
-        features: [
-          'دسترسی به جدیدترین مدل‌های OpenAI بدون محدودیت ساعتی بالا',
-          'امکان ساخت و ویرایش تصاویر با کیفیت بالا',
-          'تحلیل فایل‌های اکسل، PDF و کدنویسی پیشرفته',
-          'فعالسازی سریع روی ایمیل شخصی در پلن اختصاصی'
-        ]
-      },
-      {
-        id: 'claude',
-        name: 'Claude Pro',
-        category: 'chat',
-        icon: '🧠',
-        badge: 'محبوب نویسندگان و برنامه‌نویسان',
-        popular: true,
-        desc: 'هوش مصنوعی قدرتمند Anthropic با پنجره زمینه بسیار بزرگ، مناسب نگارش فارسی روان و کدنویسی دقیق.',
-        sharedPrice: 420000,
-        dedicatedPrice: 1050000,
-        features: [
-          'پنجره زمینه ۲۰۰ هزار توکنی برای تحلیل کتاب و پروژه‌های بزرگ',
-          'قابلیت Artifacts برای پیش‌نمایش زنده کد و طراحی',
-          'نگارش بسیار طبیعی و دقیق به زبان فارسی',
-          'بدون نیاز به تغییر IP مداوم پس از فعال‌سازی'
-        ]
-      },
-      {
-        id: 'midjourney',
-        name: 'Midjourney Standard',
-        category: 'image',
-        icon: '🎨',
-        badge: 'طراحی گرافیک',
-        popular: false,
-        desc: 'تولید تصاویر هنری، تبلیغاتی و رئال با جزئیات خیره‌کننده و دسترسی نامحدود در حالت Relax.',
-        sharedPrice: 450000,
-        dedicatedPrice: 1390000,
-        features: [
-          '۱۵ ساعت تولید سریع (Fast GPU) در پلن اختصاصی',
-          'تولید نامحدود تصویر در حالت Relax بدون تمام شدن اعتبار',
-          'پشتیبانی از نسخه ۶.۱ و ابزارهای ویرایش بخش‌های تصویر',
-          'مناسب طراحان گرافیک، تولیدکنندگان محتوا و تبلیغات'
-        ]
-      },
-      {
-        id: 'cursor',
-        name: 'Cursor Pro AI',
-        category: 'code',
-        icon: '💻',
-        badge: 'ویژه برنامه‌نویسان',
-        popular: true,
-        desc: 'محبوب‌ترین محیط کدنویسی هوشمند جهان با تکمیل خودکار کد، درک کل پروژه و ایجنت برنامه‌نویس.',
-        sharedPrice: 490000,
-        dedicatedPrice: 1120000,
-        features: [
-          '۵۰۰ درخواست سریع ماهانه با مدل‌های Claude و GPT',
-          'قابلیت Composer و Agent برای ساخت و اصلاح هم‌زمان چند فایل',
-          'درک کامل ساختار کل مخزن کد (Codebase Indexing)',
-          'تحویل فوری روی اکانت شخصی'
-        ]
-      },
-      {
-        id: 'runway',
-        name: 'Runway Gen-3 Alpha',
-        category: 'video',
-        icon: '🎬',
-        badge: 'ساخت ویدیو',
-        popular: false,
-        desc: 'تبدیل متن و عکس به ویدیوهای سینمایی با کنترل حرکت دوربین و کیفیت فوق‌العاده.',
-        sharedPrice: 540000,
-        dedicatedPrice: 1450000,
-        features: [
-          'تولید ویدیوهای سینمایی ۱۰ ثانیه‌ای با کیفیت HD و 4K',
-          'امکان حذف واترمارک و خروجی حرفه‌ای',
-          'ابزارهای حذف سوژه، تغییر پس‌زمینه و لیپ‌سینک',
-          'مناسب ساخت ریلز اینستاگرام و تیزرهای تبلیغاتی'
-        ]
-      },
-      {
-        id: 'elevenlabs',
-        name: 'ElevenLabs Creator',
-        category: 'video',
-        icon: '🎙️',
-        badge: 'دوبله و صدا',
-        popular: false,
-        desc: 'تبدیل متن به گفتار کاملاً طبیعی، کلون کردن صدا و دوبله ویدیوها به ده‌ها زبان زنده.',
-        sharedPrice: 360000,
-        dedicatedPrice: 990000,
-        features: [
-          '۱۰۰ هزار کاراکتر اعتبار ماهانه برای تولید صدا',
-          'قابلیت شبیه‌سازی صدای شخصی (Voice Cloning)',
-          'خروجی صوتی با کیفیت استودیویی بدون نویز',
-          'ایده‌آل برای پادکست، یوتیوب و ویدیوهای آموزشی'
-        ]
-      },
-      {
-        id: 'perplexity',
-        name: 'Perplexity Pro',
-        category: 'chat',
-        icon: '🌐',
-        badge: 'جستجو و پژوهش',
-        popular: false,
-        desc: 'موتور جستجوی هوشمند با ارائه منابع معتبر، مناسب پژوهش‌های دانشگاهی و تحلیل بازار.',
-        sharedPrice: 320000,
-        dedicatedPrice: 890000,
-        features: [
-          'دسترسی هم‌زمان به مدل‌های GPT-4o، Claude و Sonar',
-          'ارائه لینک مستقیم منابع علمی و خبری در هر پاسخ',
-          'امکان آپلود نامحدود مقاله و فایل برای خلاصه‌سازی',
-          'سرعت بسیار بالا در جستجوی عمیق (Deep Research)'
-        ]
-      },
-      {
-        id: 'copilot',
-        name: 'GitHub Copilot Pro',
-        category: 'code',
-        icon: '🚀',
-        badge: 'کدنویسی سریع',
-        popular: false,
-        desc: 'دستیار هوشمند کدنویسی درون VS Code و JetBrains برای افزایش چندبرابری سرعت توسعه نرم‌افزار.',
-        sharedPrice: 290000,
-        dedicatedPrice: 650000,
-        features: [
-          'پیشنهاد لحظه‌ای کد و تکمیل توابع پیچیده',
-          'چت مستقیم داخل IDE برای دیباگ و ریفکتور کد',
-          'پشتیبانی از تمام زبان‌های برنامه‌نویسی مطرح',
-          'فعال‌سازی مستقیم روی اکانت گیت‌هاب شما'
-        ]
-      }
+      { id: 'chatgpt-plus', name: 'ChatGPT Plus', category: 'chat', delivery: 'تحویل سریع', desc: 'دسترسی به مدل‌های پیشرفته GPT، تحلیل فایل و تولید تصویر.', sharedMonthly: 390000, privateMonthly: 1450000 },
+      { id: 'claude-pro', name: 'Claude Pro', category: 'chat', delivery: 'تحویل سریع', desc: 'مناسب نویسندگی، تحلیل متون طولانی و برنامه‌نویسی.', sharedMonthly: 420000, privateMonthly: 1490000 },
+      { id: 'midjourney', name: 'Midjourney', category: 'image', delivery: 'تحویل سریع', desc: 'تولید تصاویر هنری و باکیفیت با هوش مصنوعی.', sharedMonthly: 450000, privateMonthly: 1650000 },
+      { id: 'cursor-pro', name: 'Cursor Pro', category: 'code', delivery: 'تحویل سریع', desc: 'ویرایشگر کد هوشمند با دستیار AI پیشرفته.', sharedMonthly: 440000, privateMonthly: 1480000 }
     ];
 
-    // Store state per product card: { [id]: { type: 'shared'|'dedicated', duration: 1|3 } }
-    const cardSelections = {};
-    products.forEach(p => {
-      cardSelections[p.id] = { type: 'shared', duration: 1 };
-    });
+    const multipliers = {
+      1: { factor: 1, off: 0 },
+      3: { factor: 3, off: 0.05 }
+    };
 
-    let currentCategory = 'all';
-    let searchQuery = '';
-    let cart = JSON.parse(localStorage.getItem('neohoosh_cart') || '[]');
-    let discountRate = 0;
+    const state = { category: 'all', search: '', selections: {}, cart: [], discountRate: 0 };
+    products.forEach((p) => { state.selections[p.id] = { type: 'shared', months: 1 }; });
 
-    function toPersianDigits(num) {
-      return num.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-    }
+    function formatToman(num) { return Number(num || 0).toLocaleString('fa-IR') + ' تومان'; }
 
-    function formatPrice(num) {
-      return toPersianDigits(Math.round(num).toLocaleString('en-US'));
-    }
-
-    function calculatePrice(product, type, duration) {
-      const base = type === 'shared' ? product.sharedPrice : product.dedicatedPrice;
-      if (duration === 3) {
-        // 15% discount on 3-month plans
-        return Math.round((base * 3 * 0.85) / 1000) * 1000;
-      }
-      return base;
+    function calcPrice(product, sel) {
+      const base = sel.type === 'private' ? product.privateMonthly : product.sharedMonthly;
+      const m = multipliers[sel.months] || multipliers[1];
+      return Math.round(base * m.factor * (1 - m.off));
     }
 
     function renderProducts() {
       const grid = document.getElementById('productsGrid');
-      const filtered = products.filter(p => {
-        const matchCat = currentCategory === 'all' || p.category === currentCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.desc.includes(q);
-        return matchCat && matchSearch;
+      const filtered = products.filter((p) => {
+        const matchCat = state.category === 'all' || p.category === state.category;
+        const q = state.search.trim().toLowerCase();
+        return matchCat && (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
       });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="no-results">
-            <div style="font-size:2.2rem; margin-bottom:10px;">🔎</div>
-            <h3>ابزاری با این مشخصات پیدا نشد!</h3>
-            <p style="margin-top:6px; font-size:0.88rem;">عبارت جستجو را تغییر دهید یا دسته‌بندی «همه ابزارها» را انتخاب کنید.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => {
-        const sel = cardSelections[p.id];
-        const price = calculatePrice(p, sel.type, sel.duration);
-
+      grid.innerHTML = filtered.map((p) => {
+        const sel = state.selections[p.id];
+        const price = calcPrice(p, sel);
         return `
-          <article class="product-card">
+          <article class="card">
             <div>
               <div class="card-top">
-                <div class="product-icon">${p.icon}</div>
-                <span class="product-tag ${p.popular ? 'popular' : ''}">${p.badge}</span>
+                <span class="badge">${p.category}</span>
+                <span class="delivery-tag">● ${p.delivery}</span>
               </div>
-              <h3 class="product-title">${p.name}</h3>
-              <p class="product-desc">${p.desc}</p>
-
-              <div class="selector-group">
-                <div class="selector-label">
-                  <span>نوع اشتراک:</span>
-                  <span>${sel.type === 'dedicated' ? 'روی ایمیل شخصی' : 'اقتصادی'}</span>
-                </div>
-                <div class="pill-switch">
-                  <button class="pill-option ${sel.type === 'shared' ? 'active' : ''}" onclick="updateSelection('${p.id}', 'type', 'shared')">اشتراکی</button>
-                  <button class="pill-option ${sel.type === 'dedicated' ? 'active' : ''}" onclick="updateSelection('${p.id}', 'type', 'dedicated')">اختصاصی</button>
-                </div>
-              </div>
-
-              <div class="selector-group">
-                <div class="selector-label">
-                  <span>مدت اعتبار:</span>
-                  <span class="discount-hint">${sel.duration === 3 ? '۱۵٪ تخفیف اعمال شد' : 'تخفیف با ۳ ماهه'}</span>
-                </div>
-                <div class="pill-switch">
-                  <button class="pill-option ${sel.duration === 1 ? 'active' : ''}" onclick="updateSelection('${p.id}', 'duration', 1)">۱ ماهه</button>
-                  <button class="pill-option ${sel.duration === 3 ? 'active' : ''}" onclick="updateSelection('${p.id}', 'duration', 3)">۳ ماهه</button>
-                </div>
-              </div>
+              <h3>${p.name}</h3>
+              <p class="desc">${p.desc}</p>
             </div>
-
-            <div class="card-footer">
-              <div class="price-row">
-                <span class="price-label">قیمت نهایی:</span>
-                <div class="price-value">${formatPrice(price)}<small>تومان</small></div>
-              </div>
-              <div class="card-actions">
-                <button class="btn-details" onclick="openModal('${p.id}')">جزئیات</button>
-                <button class="btn-add" onclick="addToCart('${p.id}')">افزودن به سبد +</button>
-              </div>
+            <div class="plan-switch">
+              <button type="button" class="plan-opt ${sel.type === 'shared' ? 'active' : ''}" onclick="setType('${p.id}', 'shared')">اشتراکی</button>
+              <button type="button" class="plan-opt ${sel.type === 'private' ? 'active' : ''}" onclick="setType('${p.id}', 'private')">اختصاصی</button>
             </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function updateSelection(productId, key, value) {
-      cardSelections[productId][key] = value;
-      renderProducts();
-    }
-
-    // Category Tabs
-    document.getElementById('categoryTabs').addEventListener('click', (e) => {
-      if (!e.target.classList.contains('tab-btn')) return;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-      currentCategory = e.target.dataset.cat;
-      renderProducts();
-    });
-
-    // Search Input
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderProducts();
-    });
-
-    // Cart Management
-    function saveCart() {
-      localStorage.setItem('neohoosh_cart', JSON.stringify(cart));
-      updateCartUI();
-    }
-
-    function addToCart(productId) {
-      const product = products.find(p => p.id === productId);
-      const sel = cardSelections[productId];
-      const price = calculatePrice(product, sel.type, sel.duration);
-      const itemKey = `${productId}_${sel.type}_${sel.duration}`;
-
-      const existing = cart.find(item => item.key === itemKey);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          key: itemKey,
-          id: product.id,
-          name: product.name,
-          type: sel.type,
-          duration: sel.duration,
-          price: price,
-          qty: 1
-        });
-      }
-
-      saveCart();
-      showToast(`✅ ${product.name} به سبد خرید اضافه شد`);
-    }
-
-    function changeQty(key, delta) {
-      const idx = cart.findIndex(i => i.key === key);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
-      }
-      saveCart();
-    }
-
-    function removeItem(key) {
-      cart = cart.filter(i => i.key !== key);
-      saveCart();
-    }
-
-    function updateCartUI() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cartCount').textContent = toPersianDigits(totalItems);
-
-      const cartBody = document.getElementById('cartBody');
-      const cartFooter = document.getElementById('cartFooter');
-
-      if (cart.length === 0) {
-        cartBody.innerHTML = `
-          <div class="empty-cart">
-            <div class="empty-cart-icon">🛒</div>
-            <h4>سبد خرید شما خالی است</h4>
-            <p style="font-size:0.85rem; margin-top:8px;">از میان ابزارهای هوش مصنوعی، اشتراک مورد نظرتان را انتخاب کنید.</p>
-          </div>
-        `;
-        cartFooter.style.display = 'none';
-        return;
-      }
-
-      cartFooter.style.display = 'block';
-      cartBody.innerHTML = cart.map(item => `
-        <div class="cart-item">
-          <div class="cart-item-top">
-            <div>
-              <div class="cart-item-title">${item.name}</div>
-              <div class="cart-item-meta">
-                نوع: ${item.type === 'dedicated' ? 'اختصاصی' : 'اشتراکی'} | مدت: ${toPersianDigits(item.duration)} ماهه
-              </div>
-            </div>
-            <button class="remove-item" onclick="removeItem('${item.key}')">حذف</button>
-          </div>
-          <div class="cart-item-bottom">
-            <div class="qty-control">
-              <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
-              <span style="font-size:0.88rem; font-weight:700; min-width:18px; text-align:center;">${toPersianDigits(item.qty)}</span>
-              <button class="qty-btn" onclick="changeQty('${item.key}', -1)">−</button>
-            </div>
-            <div style="font-weight:800; color:#38bdf8; font-size:0.95rem;">
-              ${formatPrice(item.price * item.qty)} تومان
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const discountAmount = Math.round(subtotal * discountRate);
-      const finalTotal = subtotal - discountAmount;
-
-      document.getElementById('subtotalText').textContent = `${formatPrice(subtotal)} تومان`;
-      if (discountRate > 0) {
-        document.getElementById('discountRow').style.display = 'flex';
-        document.getElementById('discountText').textContent = `− ${formatPrice(discountAmount)} تومان`;
-      } else {
-        document.getElementById('discountRow').style.display = 'none';
-      }
-      document.getElementById('totalText').textContent = `${formatPrice(finalTotal)} تومان`;
-    }
-
-    function applyCoupon() {
-      const code = document.getElementById('couponInput').value.trim().toUpperCase();
-      const msg = document.getElementById('couponMsg');
-      msg.style.display = 'block';
-
-      if (code === 'AI20') {
-        discountRate = 0.20;
-        msg.style.color = '#34d399';
-        msg.textContent = '🎉 کد تخفیف ۲۰٪ با موفقیت اعمال شد!';
-        updateCartUI();
-      } else {
-        discountRate = 0;
-        msg.style.color = '#f87171';
-        msg.textContent = '❌ کد تخفیف وارد شده معتبر نیست. (کد فعال: AI20)';
-        updateCartUI();
-      }
-    }
-
-    function copyCoupon() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText('AI20').catch(() => {});
-      }
-      document.getElementById('couponInput').value = 'AI20';
-      showToast('🎁 کد تخفیف AI20 کپی شد!');
-    }
-
-    function toggleCart(open) {
-      const drawer = document.getElementById('cartDrawer');
-      const overlay = document.getElementById('overlay');
-      if (open) {
-        drawer.classList.add('open');
-        overlay.classList.add('open');
-      } else {
-        drawer.classList.remove('open');
-        overlay.classList.remove('open');
-      }
-    }
-
-    function showCheckoutForm() {
-      document.getElementById('startCheckoutBtn').style.display = 'none';
-      document.getElementById('checkoutForm').classList.add('active');
-    }
-
-    function completeOrder(e) {
-      e.preventDefault();
-      const name = document.getElementById('custName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const email = document.getElementById('custEmail').value.trim();
-
-      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const finalTotal = subtotal - Math.round(subtotal * discountRate);
-      const tracking = 'NH-' + Math.floor(100000 + Math.random() * 900000);
-
-      const itemsSummary = cart.map(i => `${i.name} (${i.type === 'dedicated' ? 'اختصاصی' : 'اشتراکی'} - ${toPersianDigits(i.duration)} ماهه) × ${toPersianDigits(i.qty)}`).join('<br>');
-
-      document.getElementById('receiptContent').innerHTML = `
-        <p style="font-size:0.92rem; color:#e2e8f0;">سپاسگزاریم <strong>${name}</strong> عزیز! سفارش شما ثبت شد.</p>
-        <div class="tracking-code">${tracking}</div>
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">کد پیگیری را ذخیره کنید. فعال‌سازی تا ۱۵ دقیقه آینده به ایمیل <strong>${email}</strong> ارسال می‌شود.</p>
-        <div style="text-align:right; background:rgba(7,9,19,0.6); padding:12px; border-radius:10px; font-size:0.82rem; line-height:1.8; margin-bottom:14px;">
-          <div><strong>اقلام سفارش:</strong><br>${itemsSummary}</div>
-          <div style="margin-top:6px;"><strong>مبلغ پرداختی:</strong> <span style="color:#38bdf8;">${formatPrice(finalTotal)} تومان</span></div>
-          <div><strong>شماره تماس:</strong> ${toPersianDigits(phone)}</div>
-        </div>
-        <button class="btn-primary" style="width:100%; justify-content:center;" onclick="closeReceiptModal()">متوجه شدم، بازگشت به فروشگاه</button>
-      `;
-
-      // Reset cart
-      cart = [];
-      discountRate = 0;
-      document.getElementById('couponInput').value = '';
-      document.getElementById('couponMsg').style.display = 'none';
-      document.getElementById('checkoutForm').reset();
-      document.getElementById('checkoutForm').classList.remove('active');
-      document.getElementById('startCheckoutBtn').style.display = 'flex';
-      saveCart();
-
-      toggleCart(false);
-      document.getElementById('overlay').classList.add('open');
-      document.getElementById('receiptModal').classList.add('open');
-    }
-
-    // Product Detail Modal
-    function openModal(productId) {
-      const p = products.find(item => item.id === productId);
-      const sel = cardSelections[productId];
-      const price = calculatePrice(p, sel.type, sel.duration);
-
-      document.getElementById('modalTitle').textContent = `${p.icon} ${p.name}`;
-      document.getElementById('modalDesc').textContent = p.desc;
-      document.getElementById('modalFeatures').innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
-      document.getElementById('modalPrice').textContent = `${formatPrice(price)} تومان (${sel.type === 'dedicated' ? 'اختصاصی' : 'اشتراکی'} / ${toPersianDigits(sel.duration)} ماهه)`;
-
-      document.getElementById('modalAddBtn').onclick = () => {
-        addToCart(productId);
-        closeModal();
-      };
-
-      document.getElementById('overlay').classList.add('open');
-      document.getElementById('productModal').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('productModal').classList.remove('open');
-      document.getElementById('overlay').classList.remove('open');
-    }
-
-    function closeReceiptModal() {
-      document.getElementById('receiptModal').classList.remove('open');
-      document.getElementById('overlay').classList.remove('open');
-    }
-
-    function closeAllOverlays() {
-      toggleCart(false);
-      closeModal();
-      closeReceiptModal();
-    }
-
-    let toastTimer;
-    function showToast(text) {
-      const toast = document.getElementById('toast');
-      toast.textContent = text;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
-    }
-
-    // Initial render
-    renderProducts();
-    updateCartUI();
-  </script>
-</body>
-</html>
+            <select class="duration-select" onchange="setMonths('${p.id}', this.value)">
+              <option value="1" ${sel.months === 1 ? 'selected' : ''}>۱ ماهه</option>
+              <option value="3" ${sel.months === 3 ? 'selected' : ''}>۳ ماهه (۵٪ تخفیف)</option>
+            </select>
+            <div class="price-row">
+              <div class="price">${formatToman(price)} <small>/ ${sel.months} ماه</small></div>
+              <button type="button" class="btn btn-
