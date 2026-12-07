@@ -135,7 +135,7 @@
   </div>
 
   <script>
-    const WORKER_URL = 'https://lucky-water-f122.alijolaei100.workers.dev/request';
+    const WORKER_URL = 'https://lucky-water-f122.alijolaei100.workers.dev';
 
     const items = [
       { id: 'gpt', name: 'ChatGPT Plus', desc: 'دسترسی به مدل‌های GPT، تولید تصویر و تحلیل فایل.', shared: 390000, priv: 1450000 },
@@ -281,17 +281,19 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            amountInToman: total,
+            amount: total,
             mobile: document.getElementById('mobile').value.trim(),
             email: document.getElementById('email').value.trim(),
             description: 'سفارش ' + document.getElementById('fullName').value.trim()
           })
         });
         const data = await res.json();
-        if (data.success && data.paymentUrl) {
-          window.location.href = data.paymentUrl;
+        const redirectUrl = data.payment_url || data.paymentUrl;
+
+        if (res.ok && (data.ok || data.success) && redirectUrl) {
+          window.location.href = redirectUrl;
         } else {
-          alert('پاسخ درگاه: کد درگاه واقعی هنوز ثبت نشده است.');
+          alert(data.error || 'خطا در ایجاد لینک پرداخت زرین‌پال.');
           payBtn.disabled = false;
           payBtn.textContent = 'پرداخت آنلاین';
         }
